@@ -45,5 +45,22 @@ public class Main {
         } else {
             System.out.println(g1.getName() + " has a higher collection value than " + g2.getName());
         }
+        exhibition_pool pool = new exhibition_pool();
+        painting p1 = new painting("Turksib", 1969, 45000.0, a1, "Oil on canvas");
+        painting p2 = new painting("Water Lilies", 1919, 95000.0, a2, "Oil on canvas");
+        sculpture s1 = new sculpture("Steppe Guardian", 1985, 30000.0, a1, "Bronze");
+
+        pool.add(p1);
+        pool.add(p2);
+        pool.add(s1);
+
+        System.out.println("\nPOOL - SORTED BY VALUE DESC:");
+        pool.sortByValueDesc().forEach(exhibit_item::displayInfo);
+
+        System.out.println("\nPOOL - FILTER BY KAZAKHSTAN:");
+        pool.filterByArtistCountry("Kazakhstan").forEach(System.out::println);
+
+        System.out.println("\nPOOL - SEARCH 'Water':");
+        pool.searchByTitle("Water").forEach(System.out::println);
     }
 }

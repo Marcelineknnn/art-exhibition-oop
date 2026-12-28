@@ -1,39 +1,19 @@
 import java.util.Objects;
 
-public class artwork {
-    private String title;
-    private int yearCreated;
+public class artwork extends exhibit_item {
     private double price;
     private artist creator;
 
     public artwork() {
-        this.title = "Untitled";
-        this.yearCreated = 2026;
+        super("Untitled", 2026);
         this.price = 0.0;
         this.creator = new artist();
     }
 
     public artwork(String title, int yearCreated, double price, artist creator) {
-        this.title = title;
-        this.yearCreated = yearCreated;
+        super(title, yearCreated);
         setPrice(price);
         this.creator = creator;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public int getYearCreated() {
-        return yearCreated;
-    }
-
-    public void setYearCreated(int yearCreated) {
-        this.yearCreated = yearCreated;
     }
 
     public double getPrice() {
@@ -46,6 +26,7 @@ public class artwork {
         }
     }
 
+    @Override
     public artist getCreator() {
         return creator;
     }
@@ -54,34 +35,38 @@ public class artwork {
         this.creator = creator;
     }
 
+    @Override
+    public double getEstimatedValue() {
+        return price;
+    }
+
+    @Override
+    public String getCategory() {
+        return "Artwork";
+    }
+
     public void applyDiscount(double percent) {
         if (percent > 0 && percent <= 100) {
             this.price = this.price * (1 - percent / 100.0);
         }
     }
 
+    @Override
     public void displayInfo() {
         String artistName = (creator != null) ? creator.getName() : "Unknown";
-        System.out.println("Artwork: \"" + title + "\" (" + yearCreated + ") | Price: $" + price + " | Artist: " + artistName);
-    }
-
-    @Override
-    public String toString() {
-        return "\"" + title + "\" (" + yearCreated + ", $" + price + ")";
+        System.out.println("Artwork: \"" + getTitle() + "\" (" + getYearCreated() + ") | Price: $" + price + " | Artist: " + artistName);
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof artwork other)) return false;
-        return yearCreated == other.yearCreated &&
-                Double.compare(other.price, price) == 0 &&
-                Objects.equals(title, other.title) &&
-                Objects.equals(creator, other.creator);
+        if (!super.equals(o)) return false;
+        return Double.compare(other.price, price) == 0 && Objects.equals(creator, other.creator);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(title, yearCreated, price, creator);
+        return Objects.hash(super.hashCode(), price, creator);
     }
 }
